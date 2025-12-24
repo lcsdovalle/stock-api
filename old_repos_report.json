@@ -1,0 +1,60 @@
+{
+  "cutoff_date": "2023-06-26",
+  "total_repos": 5,
+  "old_repos_count": 2,
+  "recent_repos_count": 3,
+  "old_repos": [
+    {
+      "name": "vue-nuxt",
+      "url": "https://github.com/lcsdovalle/vue-nuxt",
+      "last_update": "2022-03-28",
+      "is_archived": false,
+      "is_fork": false,
+      "language": "Vue",
+      "description": null,
+      "stars": 0
+    },
+    {
+      "name": "vue-live-chat",
+      "url": "https://github.com/lcsdovalle/vue-live-chat",
+      "last_update": "2022-07-24",
+      "is_archived": false,
+      "is_fork": false,
+      "language": "Vue",
+      "description": null,
+      "stars": 0
+    }
+  ],
+  "recent_repos": [
+    {
+      "name": "debts-and-payments",
+      "url": "https://github.com/lcsdovalle/debts-and-payments",
+      "last_update": "2025-01-06",
+      "is_archived": false,
+      "is_fork": false,
+      "language": "TypeScript",
+      "description": null,
+      "stars": 0
+    },
+    {
+      "name": "payment-processor",
+      "url": "https://github.com/lcsdovalle/payment-processor",
+      "last_update": "2024-12-10",
+      "is_archived": false,
+      "is_fork": false,
+      "language": "Python",
+      "description": null,
+      "stars": 0
+    },
+    {
+      "name": "stock-api",
+      "url": "https://github.com/lcsdovalle/stock-api",
+      "last_update": "2024-12-05",
+      "is_archived": false,
+      "is_fork": false,
+      "language": "Python",
+      "description": null,
+      "stars": 0
+    }
+  ]
+}
