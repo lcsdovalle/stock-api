@@ -15,11 +15,11 @@ class LoginView(APIView):
         username = request.data.get("username")
         password = request.data.get("password")
         user = authenticate(request, username=username, password=password)
-        user_medatadata = UserSerializer(user).data
+        user_metadata = UserSerializer(user).data
         if user is not None:
             token, _ = Token.objects.get_or_create(user=user)
             return Response(
-                {"token": token.key, "user": user_medatadata}, status=status.HTTP_200_OK
+                {"token": token.key, "user": user_metadata}, status=status.HTTP_200_OK
             )
         else:
             return Response(

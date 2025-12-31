@@ -2,6 +2,7 @@
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.views import APIView
+from rest_framework.decorators import permission_classes
 from order.models.order import Order
 from django.shortcuts import get_object_or_404
 from api.settings.base import EMAIL_HOST_USER
@@ -37,11 +38,13 @@ class OrderListView(generics.ListAPIView):
         :return: The queryset of orders based on the provided filters.
         :rtype: QuerySet
         """
-        cache_key = f"orders:{self.request.user.id}:{self.request.query_params}"
+        number_month = self.request.query_params.get("number_month", "")
+        customer_name = self.request.query_params.get("customer", "")
+        cache_key = f"orders:{self.request.user.id}:{number_month}:{customer_name}"
         cached_queryset = cache.get(cache_key)
         if cached_queryset:
             return cached_queryset
-        
+
         if (
             self.request.user.is_superuser
             or "manager" in self.request.user.groups.values_list("name", flat=True)
@@ -50,12 +53,10 @@ class OrderListView(generics.ListAPIView):
         else:
             queryset = Order.objects.filter(owner=self.request.user)
 
-        number_month = self.request.query_params.get("number_month")
-        customer_name = self.request.query_params.get("customer")
-        if number_month is not None:
+        if number_month:
             number_month = int(number_month) + 1
             queryset = queryset.filter(created_at__month=number_month)
-        if customer_name is not None:
+        if customer_name:
             queryset = queryset.filter(customer__first_name__icontains=customer_name)
 
         return queryset.order_by("-created_at")
@@ -106,6 +107,7 @@ class SendEmailView(APIView):
         return Response({"message": "Email enviado com sucesso."})
 
 
+@permission_classes([IsAuthenticated])
 def send_pdf_to_frontend(request):
     order_id = request.GET.get("order_id")
     order = get_object_or_404(Order, id=order_id)

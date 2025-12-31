@@ -1,36 +1,53 @@
-[tool.poetry]
+[project]
 name = "stock-api"
 version = "0.1.0"
-description = ""
-authors = ["Lucas Thomas <contatolucasthomas@gmail.com>"]
+description = "Stock API for managing products, customers, orders and purchases"
+authors = [
+    {name = "Lucas Thomas", email = "contatolucasthomas@gmail.com"}
+]
 readme = "README.md"
-package-mode = false
-
-[tool.poetry.dependencies]
-python = "^3.10"
-django = "4.2.0"
-djangorestframework = "^3.14.0"
-isort = "^5.12.0"
-black = "^23.11.0"
-flake8 = "^6.1.0"
-mypy = "^1.7.1"
-autopep8 = "^2.0.4"
-psycopg2-binary = "^2.9.9"
-django-cors-headers = "^4.3.1"
-types-requests = "^2.31.0.20240406"
-types-pytz = "^2024.1.0.20240417"
-gunicorn = "^22.0.0"
-django-stubs = "^4.2.7"
-djangorestframework-stubs = "^3.14.5"
-reportlab = "^4.2.0"
-pytest-django = "^4.9.0"
-django-environ = "^0.11.2"
-django-redis = "^5.4.0"
-
+requires-python = ">=3.10"
+dependencies = [
+    "django>=4.2.17,<5.0",
+    "djangorestframework>=3.15.2",
+    "isort>=5.13.2",
+    "black>=24.10.0",
+    "flake8>=7.1.1",
+    "mypy>=1.13.0",
+    "autopep8>=2.3.1",
+    "psycopg2-binary>=2.9.10",
+    "django-cors-headers>=4.6.0",
+    "types-requests>=2.32.0.20241016",
+    "types-pytz>=2024.2.0.20241003",
+    "gunicorn>=23.0.0",
+    "django-stubs>=5.1.1",
+    "djangorestframework-stubs>=3.15.1",
+    "reportlab>=4.2.5",
+    "pytest-django>=4.9.0",
+    "django-environ>=0.11.2",
+    "django-redis>=5.4.0",
+]
 
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["setuptools>=68.0.0"]
+build-backend = "setuptools.build_meta"
 
-[tool.poetry.scripts]
-makemigrations = "poetry run python manage.py makemigrations"
+[tool.uv]
+dev-dependencies = []
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+
+[tool.django-stubs]
+django_settings_module = "api.settings.dev"

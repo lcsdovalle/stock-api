@@ -1,12 +1,12 @@
 
 # Stock API
 
-A backend service that lavarages core endpoints for creating, editting, and updating:
+A backend service that leverages core endpoints for creating, editing, and updating:
 - Products
 - Customers
 - Stock operations
 
-This also sends quotes to customers by email and whatsapp.
+This also sends quotes to customers by email and WhatsApp.
 
 ![PyPI - Version](https://img.shields.io/pypi/v/django)
 
@@ -30,87 +30,117 @@ This also sends quotes to customers by email and whatsapp.
 
 ## Installation
 
+### Using uv (Recommended)
+
 1. Clone the repository:
    ```bash
    git clone https://github.com/lcsdovalle/stock-api.git
-   cd stock-api/src
+   cd stock-api
+   ```
 
-2. Install dependencies using poetry:
-    `poetry install`
+2. Install uv (if not already installed):
+   ```bash
+   curl -LsSf https://astral.sh/uv/install.sh | sh
+   ```
 
-3. Set up environment variables
-    ```bash
-    cp .env.example .env
+3. Install dependencies:
+   ```bash
+   uv pip install -r pyproject.toml
+   ```
 
-4. Run the migrations
-    ```bash
-    python manage.py migrate
-5. Run the server
-    ```bash
-    python manage.py migrate
+4. Set up environment variables:
+   ```bash
+   cp src/.env.example src/.env
+   ```
+   Edit `src/.env` with your configuration.
 
----
+5. Run the migrations:
+   ```bash
+   cd src
+   python manage.py migrate
+   ```
 
-6. Usage
-    Example:
-    ```markdown
-    ## Usage
+6. Run the server:
+   ```bash
+   python manage.py runserver
+   ```
 
-    ### API Endpoints
-    - `GET /api/v1/order/orders` - List all stocks
-    - `POST api/v1/order/create-order` - Create a new stock
+### Using Docker
 
-    Example request using `curl`:
-    ```bash
-    curl -X GET http://localhost:8000/api/v1/order/orders -H "Authorization: Bearer <your_token>"
-    ```
-    ---
+1. Build and run with Docker Compose:
+   ```bash
+   docker-compose up --build
+   ```
 
+## Usage
 
-7. Configuration
-    ```markdown
-    ## Configuration
+### API Endpoints
+- `GET /api/v1/order/orders` - List all orders
+- `POST /api/v1/order/create-order` - Create a new order
+- `GET /api/v1/product/products` - List all products
+- `POST /api/v1/product/products` - Create a new product
+- `GET /api/v1/customer/customers` - List all customers
+- `POST /api/v1/customer/customers` - Create a new customer
 
-    Update the `.env` file with your environment-specific settings:
+### Example request using `curl`:
+```bash
+curl -X GET http://localhost:8000/api/v1/order/orders -H "Authorization: Bearer <your_token>"
+```
 
-    ```plaintext
-    SECRET_KEY=your-secret-key
-    DB_NAME=your-database-name
-    DB_USER=your-database-user
-    DB_PASSWORD=your-database-password
-    DB_HOST=your-database-host
-    DB_PORT=your-database-port
-    EMAIL_HOST=your-email-host
-    EMAIL_PORT=your-email-port
-    EMAIL_USE_TLS=True
-    EMAIL_HOST_USER=your-email-user
-    EMAIL_HOST_PASSWORD=your-email-password
-    VENON_BOT_ENDPOINT=your-venon-bot-endpoint
-    ALLOWED_HOSTS=your-allowed-hosts (comma-separated)
-    CORS_ALLOWED_ORIGINS=your-cors-allowed-origins (comma-separated)
-    ```
+## Configuration
 
----
+Update the `src/.env` file with your environment-specific settings:
 
-8. Testing
+```plaintext
+SECRET_KEY=your-secret-key
+DB_NAME=your-database-name
+DB_USER=your-database-user
+DB_PASSWORD=your-database-password
+DB_HOST=your-database-host
+DB_PORT=your-database-port
+EMAIL_HOST=your-email-host
+EMAIL_PORT=your-email-port
+EMAIL_USE_TLS=True
+EMAIL_HOST_USER=your-email-user
+EMAIL_HOST_PASSWORD=your-email-password
+VENON_BOT_ENDPOINT=your-venon-bot-endpoint
+ALLOWED_HOSTS=your-allowed-hosts (comma-separated)
+CORS_ALLOWED_ORIGINS=your-cors-allowed-origins (comma-separated)
+REDIS_CONN=redis://redis:6379/0
+```
 
-    ```markdown
-    ## Testing
+## Testing
 
-    ```bash
-    cd src && poetry run python manage.py test
-    ```
+Run tests with:
+```bash
+cd src
+python manage.py test
+```
 
-9. Code sanitizing
-    ```bash
-    poetry run isort . && poetry run black . && poetry run flake8 .
+## Code Quality
 
-10. Next
-    - Add pre-commit for sanitizing and testing
-    - Increase testing cov
-    - Add multitenancy
-    - Add swagger documentation
-    - Add invoice integration
+Format and lint the code:
+```bash
+# Format with black
+black src/
+
+# Sort imports
+isort src/
+
+# Lint with flake8
+flake8 src/
+
+# Type check with mypy
+mypy src/
+```
+
+## Roadmap
+
+- Add pre-commit hooks for sanitizing and testing
+- Increase testing coverage
+- Add multitenancy support
+- Add Swagger/OpenAPI documentation
+- Add invoice integration
 
 ## Acknowledgments
 
