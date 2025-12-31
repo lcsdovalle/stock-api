@@ -1,10 +1,11 @@
 # Use an official Python runtime as a parent image
 FROM python:3.10-slim
 
-# Set environment varibles
-ENV PYTHONDONTWRITEBYTECODE 1
-ENV PYTHONUNBUFFERED 1
+# Set environment variables
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
 ENV PYTHONPATH=/code/src
+
 # Set work directory
 WORKDIR /code
 
@@ -13,19 +14,17 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     gcc \
     libpq-dev \
     netcat-openbsd \
+    curl \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# Install Poetry
-RUN pip install poetry
+# Install uv
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/uv
 
-# Disable Poetry's virtual environment as Docker provides isolation
-RUN poetry config virtualenvs.create false
+# Copy dependency files
+COPY pyproject.toml /code/
 
-# Copy poetry configuration files
-COPY pyproject.toml poetry.lock* /code/
-
-# Install dependencies without creating a virtual environment
-RUN poetry install --no-interaction --no-ansi
+# Install dependencies using uv
+RUN uv pip install --system -r pyproject.toml
 
 # Copy project
 COPY src/ /code/src
